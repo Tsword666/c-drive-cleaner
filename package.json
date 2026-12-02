@@ -1,0 +1,48 @@
+{
+  "build": {
+    "appId": "com.hui.diskhud",
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "electron/scripts/**/*"
+    ],
+    "productName": "C盘清理小助手 HUD",
+    "win": {
+      "target": "portable"
+    },
+    "directories": {
+      "output": "release"
+    }
+  },
+  "dependencies": {
+    "framer-motion": "^11.2.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "description": "C盘清理小助手 · 科幻 HUD 磁盘空间分析界面 (Electron + React + Tailwind + Framer Motion)",
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.19",
+    "concurrently": "^8.2.2",
+    "electron": "^30.0.0",
+    "electron-builder": "^24.13.3",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.3",
+    "vite": "^5.3.1",
+    "wait-on": "^7.2.0"
+  },
+  "main": "electron/main.js",
+  "name": "disk-hud",
+  "scripts": {
+    "build": "vite build && electron-builder",
+    "build:win": "vite build && electron-builder --win portable",
+    "dev": "concurrently -k \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "dev:electron": "wait-on http://localhost:5173 && electron .",
+    "dev:vite": "vite",
+    "preview": "vite preview"
+  },
+  "version": "1.0.0"
+}

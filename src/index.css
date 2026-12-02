@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: #05070d;
+  color: #e6f6ff;
+  font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  overflow: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 240, 255, 0.04);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 240, 255, 0.35);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.6);
+}
+
+/* ---- 科幻毛玻璃卡片：半透明 + 发光细边 + 四角折角 ---- */
+.hud-card {
+  position: relative;
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.06), rgba(168, 85, 247, 0.05));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(0, 240, 255, 0.28);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.4),
+    0 0 24px rgba(0, 240, 255, 0.12),
+    inset 0 0 32px rgba(0, 240, 255, 0.04);
+  clip-path: polygon(
+    14px 0, 100% 0, 100% calc(100% - 14px),
+    calc(100% - 14px) 100%, 0 100%, 0 14px
+  );
+}
+
+/* 四角折角装饰，用伪元素的边框画出来 */
+.hud-card::before,
+.hud-card::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  z-index: 2;
+}
+.hud-card::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid #00f0ff;
+  border-left: 2px solid #00f0ff;
+}
+.hud-card::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid #a855f7;
+  border-right: 2px solid #a855f7;
+}
+
+.hud-card-warn {
+  border-color: rgba(255, 107, 0, 0.55);
+  box-shadow:
+    0 0 24px rgba(255, 107, 0, 0.18),
+    inset 0 0 32px rgba(255, 107, 0, 0.06);
+}
+
+/* 霓虹文字 */
+.glow-cyan {
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.8), 0 0 24px rgba(0, 240, 255, 0.4);
+}
+.glow-orange {
+  text-shadow: 0 0 8px rgba(255, 107, 0, 0.8), 0 0 24px rgba(255, 107, 0, 0.4);
+}
+.glow-purple {
+  text-shadow: 0 0 8px rgba(168, 85, 247, 0.8), 0 0 24px rgba(168, 85, 247, 0.4);
+}
+
+/* 背景网格 */
+.hud-grid {
+  background-image:
+    linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* 故障闪烁（glitch） */
+@keyframes glitchShift {
+  0% { transform: translate(0, 0); text-shadow: 2px 0 rgba(255, 0, 80, 0.7), -2px 0 rgba(0, 240, 255, 0.7); }
+  25% { transform: translate(-2px, 1px); text-shadow: -2px 0 rgba(255, 0, 80, 0.7), 2px 0 rgba(0, 240, 255, 0.7); }
+  50% { transform: translate(2px, -1px); text-shadow: 2px 0 rgba(0, 240, 255, 0.7), -2px 0 rgba(255, 0, 80, 0.7); }
+  75% { transform: translate(-1px, 0); opacity: 0.6; }
+  100% { transform: translate(0, 0); text-shadow: none; }
+}
+.glitch {
+  animation: glitchShift 0.28s steps(2) 2;
+}
+
+/* 按钮光晕 + 波纹：用 Framer Motion 的 whileTap / whileHover 配合 CSS */
+.hud-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.hud-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(0, 240, 255, 0.35), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  z-index: -1;
+}
+.hud-btn:hover::after {
+  opacity: 1;
+}
